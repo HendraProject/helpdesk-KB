@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Helpdesk KB Kecamatan Lenteng</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c; /* Warna latar belakang gelap */
+            background-image: radial-gradient(at 50% 50%, #2d3748 0%, #1a202c 100%);
+        }
+        .container {
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen p-4 text-gray-200">
+
+    <div class="container mx-auto bg-slate-800 rounded-xl shadow-lg shadow-cyan-500/20 p-6 md:p-8">
+        <header class="text-center mb-6">
+            <h1 class="text-3xl font-bold text-gray-100 mb-2">Helpdesk KB</h1>
+            <h2 class="text-2xl font-semibold text-cyan-400 mb-4">Kecamatan Lenteng</h2>
+            <p class="text-gray-400">Sampaikan keluhan, pertanyaan, atau saran Anda langsung kepada tim kami melalui WhatsApp.</p>
+        </header>
+
+        <form id="helpdeskForm" class="space-y-4">
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-300">Nama Anda</label>
+                <input type="text" id="name" name="name" placeholder="Masukkan nama Anda" class="mt-1 block w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg shadow-sm focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 transition duration-150 ease-in-out" required>
+            </div>
+
+            <div>
+                <label for="phone" class="block text-sm font-medium text-gray-300">Nomor Telepon (opsional)</label>
+                <input type="tel" id="phone" name="phone" placeholder="Cth: 08123456789" class="mt-1 block w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg shadow-sm focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 transition duration-150 ease-in-out">
+            </div>
+
+            <div>
+                <label for="subject" class="block text-sm font-medium text-gray-300">Subjek</label>
+                <input type="text" id="subject" name="subject" placeholder="Subjek pesan Anda" class="mt-1 block w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg shadow-sm focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 transition duration-150 ease-in-out" required>
+            </div>
+
+            <div>
+                <label for="message" class="block text-sm font-medium text-gray-300">Pesan Anda</label>
+                <textarea id="message" name="message" rows="4" placeholder="Tuliskan pesan Anda di sini..." class="mt-1 block w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg shadow-sm focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 transition duration-150 ease-in-out" required></textarea>
+            </div>
+            
+            <button type="submit" class="w-full flex items-center justify-center bg-cyan-500 text-slate-900 font-semibold py-3 px-4 rounded-lg shadow-md hover:bg-cyan-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-400 transition duration-150 ease-in-out">
+                Kirim Pesan via WhatsApp
+            </button>
+        </form>
+
+        <p id="statusMessage" class="mt-4 text-center text-sm text-gray-500 hidden"></p>
+    </div>
+
+    <script>
+        document.getElementById('helpdeskForm').addEventListener('submit', function(event) {
+            // Mencegah form untuk melakukan submit standar
+            event.preventDefault();
+
+            // Mendapatkan nilai dari setiap input
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Nomor WhatsApp tujuan
+            const whatsappNumber = '+6285184824418';
+
+            // Membangun pesan
+            const formattedMessage = `Halo helpdesk KB Kecamatan Lenteng, saya ingin menyampaikan pesan berikut:\n\nNama: ${name}\nNomor Telepon: ${phone || 'Tidak dicantumkan'}\nSubjek: ${subject}\n\nPesan:\n${message}`;
+            
+            // Meng-encode pesan agar aman untuk URL
+            const encodedMessage = encodeURIComponent(formattedMessage);
+            
+            // Membuat URL WhatsApp
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+            // Menampilkan pesan status sebelum redirect
+            const statusMessage = document.getElementById('statusMessage');
+            statusMessage.textContent = 'Mengarahkan Anda ke WhatsApp...';
+            statusMessage.classList.remove('hidden');
+
+            // Mengarahkan pengguna ke URL WhatsApp
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+</body>
+</html>
